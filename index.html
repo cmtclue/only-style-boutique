@@ -129,21 +129,31 @@ function addCart(i,s){CART.push({n:I[i][0],s:s,p:I[i][2]});saveCart();alert('Add
 function searchIt(){let q=search.value.toLowerCase();
 let a=I.filter(x=>x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q));
 p.innerHTML=a.map(x=>{let i=I.indexOf(x);return `<div class="card" onclick="openP(${i})"><img src="${img(x)}"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p></div>`}).join('')}
-function openCart(){if(window.zone)localStorage.setItem('fee',zone.value);let total=CART.reduce((a,x)=>a+x.p,0);
-cartBox.innerHTML=`<div class="card" style="margin:12px"><h3>🛒 Your Cart</h3>`+
-(CART.length?CART.map((x,i)=>`<p>${x.n} Size ${x.s} — KES ${x.p} <b onclick="CART.splice(${i},1);saveCart();openCart()">❌</b></p>`).join(''):'<p>Cart empty</p>')+
-`<p>Delivery:</p><select id="zone" onchange="openCart()">
+function openCart(){
+let fee=+localStorage.getItem('fee')||0;
+let zoneName=localStorage.getItem('zoneName')||'Pick estate';
+let sub=CART.reduce((a,x)=>a+x.p,0);
+cartBox.innerHTML=`<div class="card" style="margin:12px">
+<div style="display:flex;justify-content:space-between"><h3>🛒 Your Cart</h3><b onclick="cartBox.innerHTML=''">✖ Close</b></div>`+
+(CART.length?CART.map((x,i)=>`<p>${x.n.replace(/\[entity-[^\]]+\]/g,'NB')} Size ${x.s}<br>KES ${x.p.toLocaleString()} <b onclick="CART.splice(${i},1);saveCart();openCart()">❌ Remove</b></p>`).join(''):'<p>Cart empty</p>')+
+`<p>Delivery:</p>
+<select id="zone" onchange="localStorage.setItem('fee',this.value);localStorage.setItem('zoneName',this.options[this.selectedIndex].text);openCart()">
 <option value="0">Pick estate</option>
 <option value="150">Nairobi CBD - KES 150</option>
 <option value="200">Kilimani / South B/C - KES 200</option>
 <option value="250">Westlands - KES 250</option>
 <option value="200">Eastlands - KES 200</option>
-<option value="350">Countrywide G4S/Wells Fargo - KES 350</option></select>
-<p class="price">Total + Delivery: KES ${(total+(+localStorage.getItem('fee')||0)).toLocaleString()}</p>
+<option value="350">Countrywide - KES 350</option>
+</select>
+<p>Subtotal: KES ${sub.toLocaleString()}</p>
+<p>Delivery (${zoneName}): KES ${fee.toLocaleString()}</p>
+<p class="price">Total: KES ${(sub+fee).toLocaleString()}</p>
 <button onclick="orderCart()">Order All via WhatsApp</button></div>`;
+let z=document.getElementById('zone');
+[...z.options].forEach(o=>{if(o.text==zoneName)z.value=o.value});
 cartBox.scrollIntoView()}
 function orderCart(){let total=CART.reduce((a,x)=>a+x.p,0);
-let txt='Hi Urban Street, I want:\n'+CART.map(x=>x.n+' Size '+x.s+' KES '+x.p).join('\n')+'\nTotal KES '+total;
+let fee=+localStorage.getItem('fee')||0;let txt='Hi Urban Street, I want:\n'+CART.map(x=>x.n+' Size '+x.s+' KES '+x.p).join('\n')+'\nDelivery KES '+fee+'\nTotal KES '+(total+fee);
 window.open('https://wa.me/254115659079?text='+encodeURIComponent(txt))}
 saveCart();
 show('');
