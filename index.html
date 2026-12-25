@@ -101,7 +101,7 @@ const I=[
 function img(x){return 'https://images.unsplash.com/'+x[4]+U}
 function show(c){let a=c?I.filter(x=>x[1]==c):I;
 p.innerHTML=a.map(x=>{let i=I.indexOf(x);return `<div class="card" onclick="openP(${i})"><img src="${img(x)}"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅ Tap to view</p>
-<button onclick="event.stopPropagation();likeIt(${i})">❤️ Like <span id="like${i}">0</span></button>
+<button onclick="event.stopPropagation();likeIt(${i})">❤️ Like <span id="like${i}">${localStorage.getItem('liked'+i)=='1'?1:0}</span></button>
 <button onclick="event.stopPropagation();shareIt(${i})" style="background:#333">🔗 Share</button></div>`}).join('');
 shop.scrollIntoView()}
 function openP(i){let x=I[i],same=I.filter(y=>y[1]==x[1]);
