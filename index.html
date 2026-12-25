@@ -1,22 +1,111 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Urban Street Nairobi</title><style>
-body{margin:0;font-family:Arial;background:#1c1c1c;color:#fff}header{padding:16px;display:flex;justify-content:space-between}b span{color:#00a651}.hero{background:#07823f;padding:28px 18px}.hero h1{margin:0;font-size:34px}.btn{background:#111;color:#fff;width:100%;padding:16px;border:0;border-radius:30px;font-weight:bold}.bar{background:#111;text-align:center;padding:14px;font-weight:bold}h2{padding:0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.card{background:#0d0d0d;border-radius:22px;padding:18px}.price{color:#20c997;font-weight:bold}select,button{width:100%;padding:13px;border-radius:12px;border:0;margin-top:10px}select{background:#777;color:#fff}button{background:#07823f;color:#fff;font-weight:bold}.cat{font-size:20px;font-weight:bold}.wa{position:fixed;right:18px;bottom:22px;width:64px;height:64px;border-radius:50%;font-size:28px}
+body{margin:0;font-family:Arial;background:#1c1c1c;color:#fff}header{padding:16px;display:flex;justify-content:space-between}span{color:#00a651}.hero{background:#07823f;padding:28px 18px}.hero h1{margin:0;font-size:34px}.btn{background:#111;color:#fff;width:100%;padding:16px;border:0;border-radius:30px;font-weight:bold}.bar{background:#111;text-align:center;padding:14px;font-weight:bold}h2{padding:0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.card{background:#0d0d0d;border-radius:22px;padding:14px;cursor:pointer}.card img{width:100%;height:180px;object-fit:cover;border-radius:16px}.price{color:#20c997;font-weight:bold}select,button{width:100%;padding:13px;border-radius:12px;border:0;margin-top:10px}select{background:#777;color:#fff}button{background:#07823f;color:#fff;font-weight:bold}.cat{font-size:20px;font-weight:bold}
+#modal{display:none;position:fixed;inset:0;background:#111;z-index:9;overflow:auto;padding:16px}.row{display:flex;gap:12px;overflow-x:auto;padding:10px 0}.row img{width:78%;height:340px;object-fit:cover;border-radius:20px;flex:0 0 auto}.close{background:#333}
+
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden;font-size:18px}
+header,.hero,.bar,footer{width:100%}
+.hero h1{font-size:42px;line-height:1.1}
+.hero p{font-size:20px}
+h2{font-size:30px}
+.card h3{font-size:21px;margin:12px 0 6px}
+.price{font-size:20px}
+.cat{font-size:23px}
+.grid{width:100%}
+iframe{width:100%}
+
+html,body{font-size:15px!important}
+.grid{grid-template-columns:1fr 1fr!important;gap:10px!important;padding:10px!important}
+.card{padding:10px!important;border-radius:16px!important;min-width:0}
+.card img{height:130px!important;border-radius:12px!important}
+.card h3{font-size:16px!important;margin:8px 0 4px!important}
+.card p{font-size:13px!important;margin:4px 0!important}
+.price{font-size:15px!important}
+h2{font-size:22px!important;padding:0 12px!important}
+.hero{padding:20px 14px!important}
+.hero h1{font-size:30px!important}
+.hero p{font-size:15px!important}
+.cat{font-size:17px!important}
+.bar{font-size:13px!important;padding:10px!important}
+button,select{padding:11px!important;font-size:15px!important}
 </style></head><body>
-<header><b>URBAN <span>STREET</span> NAIROBI</b><span>🛒</span></header>
-<div class="hero"><h1>New Urban Street Arrivals</h1><p>Clean Drip. Nairobi Price. Jeans, Shoes, T-Shirts & Shirts.</p><button class="btn" onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button></div>
-<div class="bar">🚀 Same-Day Nairobi Delivery • Lipa M-Pesa • Countrywide G4S / Wells Fargo</div>
-<h2>Categories</h2><div class="grid">
-<div class="card cat">👖<br>Jeans</div><div class="card cat">👟<br>Shoes</div>
-<div class="card cat">👕<br>T-Shirts</div><div class="card cat">👔<br>Shirts</div></div>
-<h2 id="shop">Bestsellers</h2><div class="grid" id="p"></div>
-<h2>Checkout</h2><div style="padding:14px"><div class="card">
-<p>Delivery: CBD KES 150 • Kilimani KES 200 • Westlands KES 250 • Eastlands KES 200 • Countrywide KES 350</p>
-<p>Payment: M-Pesa Till / STK Push, Card</p>
-<button onclick="order('Checkout','','')">Order via WhatsApp</button></div></div>
-<footer style="padding:20px;background:#111">Nairobi CBD<br>Mon-Sat 9am-8pm, Sun 11am-6pm<br>WhatsApp: 0115 659079<br>Instagram • TikTok</footer>
-<button class="wa" onclick="order('Hi','','')">💬</button>
+<header><b>URBAN <span>STREET</span> NAIROBI</b><b>🛒</b></header>
+<div class="hero"><h1>New Urban Street Arrivals</h1><p>Clean Drip. Nairobi Price.</p><button class="btn" onclick="shop.scrollIntoView()">Shop Now</button></div>
+<div class="bar">🚀 Same-Day Nairobi Delivery • Lipa M-Pesa • Countrywide</div>
+<h2>Categories — tap one</h2><div class="grid">
+<div class="card cat" onclick="show('Jeans')">👖<br>Jeans</div>
+<div class="card cat" onclick="show('Shoes')">👟<br>Shoes</div>
+<div class="card cat" onclick="show('T-Shirts')">👕<br>T-Shirts</div>
+<div class="card cat" onclick="show('Khakis')">👖<br>Khakis</div>
+<div class="card cat" onclick="show('Shirts')">👔<br>Shirts</div></div>
+<h2 id="shop">Bestsellers — tap product</h2><div class="grid" id="p"></div>
+<div id="modal"></div>
+
+
+<h2>⭐ Customer Reviews</h2>
+<div class="grid">
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>"Jordan 4 ni kali sana. Delivery ilifika same day CBD."</p><b>— Kevin, Nairobi CBD</b></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>"Jeans quality iko juu, bei ni ya mwananchi."</p><b>— Brian, Eastlands</b></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>"Ordered on WhatsApp, paid M-Pesa, shoes zikafika Westlands."</p><b>— Sharon, Westlands</b></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>"Khaki na shirt zimenifit perfect kwa job."</p><b>— Dennis, Kilimani</b></div>
+</div>
+<h2>📍 Pin Your Location</h2>
+<div style="padding:14px"><div class="card">
+<p>Tap button, allow location. Your Google Maps pin will go to our WhatsApp for delivery.</p>
+<button onclick="pin()">📍 Share My Location</button>
+<p id="loc"></p>
+<iframe src="https://www.google.com/maps?q=Nairobi+CBD&output=embed" style="width:100%;height:260px;border:0;border-radius:16px"></iframe>
+</div></div>
 <script>
-const WA='254115659079';
-const items=[['Urban Street Slim Jeans','https://images.unsplash.com/photo-1542272604-787c3835535d?w=700',2499,'30,32,34,36,38'],['Urban Street Sneakers','https://images.unsplash.com/photo-1549298916-b41d501d3772?w=700',3499,'38,39,40,41,42,43,44,45'],['Urban Street Premium Tee','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700',1299,'S,M,L,XL,XXL'],['Urban Street Smart Shirt','https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700',1999,'S,M,L,XL,XXL'],['Urban Street Black Jeans','https://images.unsplash.com/photo-1475178626620-a4d074967452?w=700',2599,'30,32,34,36,38'],['Urban Street White Shoes','https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=700',3299,'38,39,40,41,42,43,44,45']];
+let PIN='';
+function pin(){navigator.geolocation.getCurrentPosition(
+pos=>{PIN='https://www.google.com/maps?q='+pos.coords.latitude+','+pos.coords.longitude;
+loc.innerHTML='✅ Location pinned<br><a style="color:#20c997" href="'+PIN+'">Open my pin</a>';
+window.open('https://wa.me/254115659079?text='+encodeURIComponent('Hi Urban Street, my delivery location: '+PIN))},
+()=>{loc.textContent='❌ Allow location, then try again'})}
+</script>
+<footer style="padding:20px;background:#111">Urban Street, Nairobi CBD<br>WhatsApp: 0115 659079</footer>
+<script>
+const WA='254115659079',U='?auto=format&fit=crop&w=700&q=80';
+const I=[
+['Jordan 4 Style','Shoes',4499,'38,39,40,41,42,43,44,45','photo-1556906781-9a412961c28c'],
+['【entity-New Balance¦canonical_name=New Balance】 Style','Shoes',3999,'38,39,40,41,42,43,44,45','photo-1539185441755-769473a23570'],
+['【entity-New Balance¦canonical_name=New Balance】 Grey','Shoes',3899,'38,39,40,41,42,43,44,45','photo-1552346154-21d32810aba3'],
+['Prada Style Loafers','Shoes',4999,'38,39,40,41,42,43,44,45','photo-1614252235316-8c857d38b5f4'],
+['Official Black Shoes','Shoes',3499,'38,39,40,41,42,43,44,45','photo-1614252369475-531eba835eb1'],
+['Official Brown Shoes','Shoes',3599,'38,39,40,41,42,43,44,45','photo-1478186014242-63b31a6c76b1'],
+['White Sneakers','Shoes',3299,'38,39,40,41,42,43,44,45','photo-1600185365483-26d7a4cc7519'],
+['Running Shoes','Shoes',3799,'38,39,40,41,42,43,44,45','photo-1595950653106-6c9ebd614d3a'],
+['Blue Sneakers','Shoes',3399,'38,39,40,41,42,43,44,45','photo-1606107557195-0e29a4b5b4aa'],
+['Yellow Sneakers','Shoes',3399,'38,39,40,41,42,43,44,45','photo-1560769629-975ec94e6a86'],
+['Black Sneakers','Shoes',3499,'38,39,40,41,42,43,44,45','photo-1608231387042-66d1773070a5'],
+['Street Sneakers','Shoes',3699,'38,39,40,41,42,43,44,45','photo-1549298916-b41d501d3772'],
+['Slim Blue Jeans','Jeans',2499,'30,32,34,36,38','photo-1542272604-787c3835535d'],
+['Black Jeans','Jeans',2599,'30,32,34,36,38','photo-1475178626620-a4d074967452'],
+['Light Blue Jeans','Jeans',2399,'30,32,34,36,38','photo-1541099649105-f69ad21f3246'],
+['Ripped Jeans','Jeans',2699,'30,32,34,36,38','photo-1475178626620-a4d074967452'],
+['Khaki Trouser','Khakis',1999,'30,32,34,36,38','photo-1473966968600-fa801b869a1a'],
+['Black Khaki','Khakis',2099,'30,32,34,36,38','photo-1624378439575-d8705ad7ae80'],
+['Cream Khaki','Khakis',1999,'30,32,34,36,38','photo-1594633312681-425c7b97ccd1'],
+['White Tee','T-Shirts',1299,'S,M,L,XL,XXL','photo-1521572163474-6864f9cf17ab'],
+['Black Tee','T-Shirts',1199,'S,M,L,XL,XXL','photo-1503341504253-dff4815485f1'],
+['Graphic Tee','T-Shirts',1399,'S,M,L,XL,XXL','photo-1576566588028-4147f3842f27'],
+['Smart Shirt','Shirts',1999,'S,M,L,XL,XXL','photo-1596755094514-f87e34085b2c'],
+['Checked Shirt','Shirts',1899,'S,M,L,XL,XXL','photo-1602810318383-e386cc2a3ccf'],
+['Denim Shirt','Shirts',2199,'S,M,L,XL,XXL','photo-1576871337622-98d48d1cf531']
+];
+function img(x){return 'https://images.unsplash.com/'+x[4]+U}
+function show(c){let a=c?I.filter(x=>x[1]==c):I;
+p.innerHTML=a.map(x=>{let i=I.indexOf(x);return `<div class="card" onclick="openP(${i})"><img src="${img(x)}"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅ Tap to view</p></div>`}).join('');
+shop.scrollIntoView()}
+function openP(i){let x=I[i],same=I.filter(y=>y[1]==x[1]);
+modal.style.display='block';
+modal.innerHTML=`<button class="close" onclick="modal.style.display='none'">← Back</button>
+<h2>${x[0]}</h2><p>Scroll sideways 👉 different styles</p>
+<div class="row">${same.map(y=>`<img src="${img(y)}" onclick="openP(${I.indexOf(y)})">`).join('')}</div>
+<p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅ Quality fit, durable fabric.</p>
+<select id="sz">${x[3].split(',').map(s=>`<option>${s}</option>`).join('')}</select>
+<button onclick="order('${x[0]}',sz.value,${x[2]})">Order via WhatsApp</button>`}
 function order(n,s,pr){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Urban Street, I want '+n+' Size '+s+' KES '+pr))}
-p.innerHTML=items.map((x,i)=>`<div class="card"><img src="${x[1]}" style="width:100%;height:180px;object-fit:cover;border-radius:16px"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅</p><select id="s${i}">${x[3].split(',').map(s=>`<option>${s}</option>`).join('')}</select><button onclick="order('${x[0]}',s${i}.value,${x[2]})">Order via WhatsApp</button></div>`).join('');
+show('');
 </script></body></html>
