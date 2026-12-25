@@ -112,7 +112,6 @@ function order(n,s,pr){window.open('https://wa.me/'+WA+'?text='+encodeURICompone
 
 function likeIt(i){let k='like'+i,n=+localStorage.getItem(k)||0;n++;localStorage.setItem(k,n);
 document.getElementById('like'+i).textContent=n;
-if(confirm('Send your like to Urban Street on WhatsApp?'))
 window.open('https://wa.me/254115659079?text='+encodeURIComponent('Hi Urban Street, I liked '+I[i][0]+' KES '+I[i][2]))}
 function shareIt(i){let x=I[i],txt='Urban Street: '+x[0]+' KES '+x[2]+' https://only-style-boutique.onrender.com';
 if(navigator.share)navigator.share({title:x[0],text:txt,url:'https://only-style-boutique.onrender.com'});
