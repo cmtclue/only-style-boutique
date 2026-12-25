@@ -38,6 +38,10 @@ button,select{padding:11px!important;font-size:15px!important}
 <div class="card cat" onclick="show('T-Shirts')">👕<br>T-Shirts</div>
 <div class="card cat" onclick="show('Khakis')">👖<br>Khakis</div>
 <div class="card cat" onclick="show('Shirts')">👔<br>Shirts</div></div>
+<div style="padding:12px;display:flex;gap:10px">
+<input id="search" placeholder="🔍 Search jeans, Jordan, khaki..." oninput="searchIt()" style="flex:1;padding:14px;border-radius:12px;border:0">
+<button onclick="openCart()" style="width:auto;padding:14px">🛒 <span id="cartN">0</span></button></div>
+<div id="cartBox"></div>
 <h2 id="shop">Bestsellers — tap product</h2><div class="grid" id="p"></div>
 <div id="modal"></div>
 
@@ -107,6 +111,7 @@ modal.innerHTML=`<button class="close" onclick="modal.style.display='none'">← 
 <div class="row">${same.map(y=>`<img src="${img(y)}" onclick="openP(${I.indexOf(y)})">`).join('')}</div>
 <p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅ Quality fit, durable fabric.</p>
 <select id="sz">${x[3].split(',').map(s=>`<option>${s}</option>`).join('')}</select>
+<button onclick="addCart(${i},sz.value)" style="background:#333">🛒 Add to Cart</button>
 <button onclick="order('${x[0]}',sz.value,${x[2]})">Order via WhatsApp</button>`}
 function order(n,s,pr){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Urban Street, I want '+n+' Size '+s+' KES '+pr))}
 
@@ -117,5 +122,22 @@ function shareIt(i){let x=I[i],txt='Urban Street: '+x[0]+' KES '+x[2]+' https://
 if(navigator.share)navigator.share({title:x[0],text:txt,url:'https://only-style-boutique.onrender.com'});
 else window.open('https://wa.me/?text='+encodeURIComponent(txt))}
 setTimeout(()=>I.forEach((x,i)=>{let e=document.getElementById('like'+i);if(e)e.textContent=localStorage.getItem('liked'+i)=='1'?1:0}),300);
+
+let CART=JSON.parse(localStorage.getItem('cart')||'[]');
+function saveCart(){localStorage.setItem('cart',JSON.stringify(CART));cartN.textContent=CART.length}
+function addCart(i,s){CART.push({n:I[i][0],s:s,p:I[i][2]});saveCart();alert('Added to cart ✅')}
+function searchIt(){let q=search.value.toLowerCase();
+let a=I.filter(x=>x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q));
+p.innerHTML=a.map(x=>{let i=I.indexOf(x);return `<div class="card" onclick="openP(${i})"><img src="${img(x)}"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p></div>`}).join('')}
+function openCart(){let total=CART.reduce((a,x)=>a+x.p,0);
+cartBox.innerHTML=`<div class="card" style="margin:12px"><h3>🛒 Your Cart</h3>`+
+(CART.length?CART.map((x,i)=>`<p>${x.n} Size ${x.s} — KES ${x.p} <b onclick="CART.splice(${i},1);saveCart();openCart()">❌</b></p>`).join(''):'<p>Cart empty</p>')+
+`<p class="price">Total: KES ${total.toLocaleString()}</p>
+<button onclick="orderCart()">Order All via WhatsApp</button></div>`;
+cartBox.scrollIntoView()}
+function orderCart(){let total=CART.reduce((a,x)=>a+x.p,0);
+let txt='Hi Urban Street, I want:\n'+CART.map(x=>x.n+' Size '+x.s+' KES '+x.p).join('\n')+'\nTotal KES '+total;
+window.open('https://wa.me/254115659079?text='+encodeURIComponent(txt))}
+saveCart();
 show('');
 </script></body></html>
