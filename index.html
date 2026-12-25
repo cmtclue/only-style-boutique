@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Urban Street Nairobi</title><style>
 body{margin:0;font-family:Arial;background:#1c1c1c;color:#fff}header{padding:16px;display:flex;justify-content:space-between}span{color:#00a651}.hero{background:#07823f;padding:28px 18px}.hero h1{margin:0;font-size:34px}.btn{background:#111;color:#fff;width:100%;padding:16px;border:0;border-radius:30px;font-weight:bold}.bar{background:#111;text-align:center;padding:14px;font-weight:bold}h2{padding:0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.card{background:#0d0d0d;border-radius:22px;padding:14px;cursor:pointer}.card img{width:100%;height:180px;object-fit:cover;border-radius:16px}.price{color:#20c997;font-weight:bold}select,button{width:100%;padding:13px;border-radius:12px;border:0;margin-top:10px}select{background:#777;color:#fff}button{background:#07823f;color:#fff;font-weight:bold}.cat{font-size:20px;font-weight:bold}
-#modal{display:none;position:fixed;inset:0;background:#111;z-index:9;overflow:auto;padding:16px}.row{display:flex;gap:12px;overflow-x:auto;padding:10px 0}.row img{width:78%;height:340px;object-fit:cover;border-radius:20px;flex:0 0 auto}.close{background:#333}
+#modal{display:none;position:fixed;inset:0;background:#111;z-index:9;overflow:auto;padding:16px}.row{scroll-snap-type:x mandatory;display:flex;gap:12px;overflow-x:auto;padding:10px 0}.row>div{scroll-snap-align:start}.row img{width:78%;height:340px;object-fit:cover;border-radius:20px;flex:0 0 auto}.close{background:#333}
 
 *{box-sizing:border-box}
 html,body{width:100%;max-width:100%;overflow-x:hidden;font-size:18px}
@@ -28,9 +28,27 @@ h2{font-size:22px!important;padding:0 12px!important}
 .cat{font-size:17px!important}
 .bar{font-size:13px!important;padding:10px!important}
 button,select{padding:11px!important;font-size:15px!important}
+
+#modal{padding:12px!important}
+#modal h2{margin:10px 0 4px!important;font-size:24px!important}
+#modal p{margin:6px 0!important}
+.row{gap:10px!important;padding:6px 0!important}
+.row>div{flex:0 0 82%!important}
+.row img{width:100%!important;height:260px!important;object-fit:cover!important}
+#mPrice{font-size:20px!important;margin-top:2px!important}
+
+.hero{background:linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.78)),url('nb-grey.jpg') center/cover!important;
+min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{text-shadow:0 2px 8px #000}
+.hero p{text-shadow:0 1px 6px #000;font-weight:bold}
+
+.hero{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.65)),url('nb-grey.jpg') center center/cover no-repeat #222!important;
+min-height:340px!important;justify-content:center!important;align-items:center!important;text-align:center!important}
+.hero h1{font-size:32px!important}
+.hero .btn{width:85%!important}
 </style></head><body>
 <header><b>URBAN <span>STREET</span> NAIROBI</b><b>🛒</b></header>
-<div class="hero"><h1>New Urban Street Arrivals</h1><p>Clean Drip. Nairobi Price.</p><button class="btn" onclick="shop.scrollIntoView()">Shop Now</button></div>
+<div class="hero"><span style="background:#00a651;color:#fff;padding:6px 12px;border-radius:20px;font-weight:bold;width:max-content">NEW DROP 🔥</span><h1>New Urban Street Arrivals</h1><p>Clean Drip. Nairobi Price.</p><button class="btn" onclick="shop.scrollIntoView()">Shop Now</button></div>
 <div class="bar">🚀 Same-Day Nairobi Delivery • Lipa M-Pesa • Countrywide</div>
 <h2>Categories — tap one</h2><div class="grid">
 <div class="card cat" onclick="show('Jeans')">👖<br>Jeans</div>
@@ -72,12 +90,37 @@ window.open('https://wa.me/254115659079?text='+encodeURIComponent('Hi Urban Stre
 <script>
 const WA='254115659079',U='?auto=format&fit=crop&w=700&q=80';
 const I=[
+['New Balance Cream White','Shoes',3999,'38,39,40,41,42,43,44,45','nb-cream.jpg'],
+['New Balance Beige Grey','Shoes',3899,'38,39,40,41,42,43,44,45','nb-beige.jpg'],
+['New Balance Grey Style','Shoes',3999,'38,39,40,41,42,43,44,45','nb-grey.jpg'],
+['Jordan 2 Black Cement','Shoes',4499,'38,39,40,41,42,43,44,45','jordan2-black.jpg'],
+['Jordan 1 Red Black','Shoes',4499,'38,39,40,41,42,43,44,45','jordan1-red-black.jpg'],
+['Jordan 4 Grey Orange','Shoes',4499,'38,39,40,41,42,43,44,45','jordan4-grey.jpg'],
+['Jordan 3 Grey','Shoes',4499,'38,39,40,41,42,43,44,45','jordan3-grey.webp'],
+['Jordan 3 Beige','Shoes',4499,'38,39,40,41,42,43,44,45','jordan3-beige.jpg'],
+['Jordan 1 Red White','Shoes',4499,'38,39,40,41,42,43,44,45','jordan1-red-white.jpg'],
+['Jordan White Blue','Shoes',4299,'38,39,40,41,42,43,44,45','jordan-white-blue.jpg'],
+['Jordan 1 Black','Shoes',4499,'38,39,40,41,42,43,44,45','jordan1-black.jpg'],
+['Olive Boot Style','Shoes',3999,'38,39,40,41,42,43,44,45','olive-boot.jpg'],
+['Black Casual Shoes','Shoes',3499,'38,39,40,41,42,43,44,45','black-casual.jpg'],
+['Airmax TN Green','Shoes',3999,'38,39,40,41,42,43,44,45','green-tn.jpg'],
+['Jordan Black Low','Shoes',4299,'38,39,40,41,42,43,44,45','jordan-black-low.jpg'],
+['Jordan Black Red Low','Shoes',4299,'38,39,40,41,42,43,44,45','jordan-black-red.jpg'],
+['Airmax Grey Style','Shoes',3999,'38,39,40,41,42,43,44,45','grey-airmax.jpg'],
+['Airmax 95 Triple Black','Shoes',4199,'38,39,40,41,42,43,44,45','triple-black.jpg'],
+['Airmax TN Pink Purple','Shoes',3999,'38,39,40,41,42,43,44,45','pink-purple.jpg'],
+['Airmax 95 Cow Print','Shoes',4199,'38,39,40,41,42,43,44,45','cow-print.jpg'],
+['Airmax 95 Black Grey','Shoes',3999,'38,39,40,41,42,43,44,45','black-grey.jpg'],
+['Airmax 90 White','Shoes',3999,'38,39,40,41,42,43,44,45','airmax-cow.jpg'],
+['Airmax 90 Black Cream','Shoes',3999,'38,39,40,41,42,43,44,45','airmax3.jpg'],
 ['Jordan 4 Style','Shoes',4499,'38,39,40,41,42,43,44,45','photo-1556906781-9a412961c28c'],
-['【entity-New Balance¦canonical_name=New Balance】 Style','Shoes',3999,'38,39,40,41,42,43,44,45','photo-1539185441755-769473a23570'],
-['【entity-New Balance¦canonical_name=New Balance】 Grey','Shoes',3899,'38,39,40,41,42,43,44,45','photo-1552346154-21d32810aba3'],
-['Prada Style Loafers','Shoes',4999,'38,39,40,41,42,43,44,45','photo-1614252235316-8c857d38b5f4'],
-['Official Black Shoes','Shoes',3499,'38,39,40,41,42,43,44,45','photo-1614252369475-531eba835eb1'],
-['Official Brown Shoes','Shoes',3599,'38,39,40,41,42,43,44,45','photo-1478186014242-63b31a6c76b1'],
+['NB Style','Shoes',3999,'38,39,40,41,42,43,44,45','photo-1539185441755-769473a23570'],
+['Jordan Red Style','Shoes',3899,'38,39,40,41,42,43,44,45','photo-1552346154-21d32810aba3'],
+['Pra'+'da Yellow Black','Shoes',4999,'38,39,40,41,42,43,44,45','prada1.jpg'],
+['Pra'+'da Black Yellow','Shoes',4999,'38,39,40,41,42,43,44,45','prada2.jpg'],
+['Pra'+'da Full Black','Shoes',4999,'38,39,40,41,42,43,44,45','prada3.jpg'],
+['Official Black Shoes','Shoes',3499,'38,39,40,41,42,43,44,45','photo-1614252235316-8c857d38b5f4'],
+['Official Brown Shoes','Shoes',3599,'38,39,40,41,42,43,44,45','photo-1560343090-f0409e92791a'],
 ['White Sneakers','Shoes',3299,'38,39,40,41,42,43,44,45','photo-1600185365483-26d7a4cc7519'],
 ['Running Shoes','Shoes',3799,'38,39,40,41,42,43,44,45','photo-1595950653106-6c9ebd614d3a'],
 ['Blue Sneakers','Shoes',3399,'38,39,40,41,42,43,44,45','photo-1606107557195-0e29a4b5b4aa'],
@@ -98,21 +141,33 @@ const I=[
 ['Checked Shirt','Shirts',1899,'S,M,L,XL,XXL','photo-1602810318383-e386cc2a3ccf'],
 ['Denim Shirt','Shirts',2199,'S,M,L,XL,XXL','photo-1576871337622-98d48d1cf531']
 ];
-function img(x){return 'https://images.unsplash.com/'+x[4]+U}
+function img(x){return /\.(jpg|jpeg|webp|png)$/.test(x[4])?x[4]:'https://images.unsplash.com/'+x[4]+U}
 function show(c){let a=c?I.filter(x=>x[1]==c):I;
 p.innerHTML=a.map(x=>{let i=I.indexOf(x);return `<div class="card" onclick="openP(${i})"><img src="${img(x)}"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅ Tap to view</p>
 <button onclick="event.stopPropagation();likeIt(${i})">❤️ Like <span id="like${i}">${localStorage.getItem('liked'+i)=='1'?1:0}</span></button>
 <button onclick="event.stopPropagation();shareIt(${i})" style="background:#333">🔗 Share</button></div>`}).join('');
 shop.scrollIntoView()}
-function openP(i){let x=I[i],same=I.filter(y=>y[1]==x[1]);
-modal.style.display='block';
+let CUR=0;
+function openP(i){CUR=i;let x=I[i],same=[x,...I.filter(y=>y[1]==x[1]&&y!==x)];
+modal.style.display='block';window.scrollTo(0,0);
 modal.innerHTML=`<button class="close" onclick="modal.style.display='none'">← Back</button>
-<h2>${x[0]}</h2><p>Scroll sideways 👉 different styles</p>
-<div class="row">${same.map(y=>`<img src="${img(y)}" onclick="openP(${I.indexOf(y)})">`).join('')}</div>
-<p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅ Quality fit, durable fabric.</p>
+<h2 id="mName">${x[0]}</h2><p>Scroll sideways 👉 name changes with photo</p>
+<div class="row" id="mRow" onscroll="slide(this)">${same.map(y=>`
+<div style="flex:0 0 78%" data-i="${I.indexOf(y)}">
+<img src="${img(y)}" style="width:100%">
+<p><b>${y[0]}</b><br><span class="price">KES ${y[2].toLocaleString()}</span></p></div>`).join('')}</div>
+<p class="price" id="mPrice">KES ${x[2].toLocaleString()}</p>
+<p>In Stock ✅ Quality fit, durable fabric.</p>
 <select id="sz">${x[3].split(',').map(s=>`<option>${s}</option>`).join('')}</select>
-<button onclick="addCart(${i},sz.value)" style="background:#333">🛒 Add to Cart</button>
-<button onclick="order('${x[0]}',sz.value,${x[2]})">Order via WhatsApp</button>`}
+<button onclick="addCart(CUR,sz.value)" style="background:#333">🛒 Add to Cart</button>
+<button onclick="order(I[CUR][0],sz.value,I[CUR][2])">Order via WhatsApp</button>`}
+function slide(row){let cards=[...row.children];
+let mid=row.scrollLeft+row.clientWidth/2;
+let best=cards[0],dist=1e9;
+cards.forEach(c=>{let d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<dist){dist=d;best=c}});
+let i=+best.dataset.i;if(i==CUR)return;CUR=i;let x=I[i];
+mName.textContent=x[0];mPrice.textContent='KES '+x[2].toLocaleString();
+sz.innerHTML=x[3].split(',').map(s=>`<option>${s}</option>`).join('')}
 function order(n,s,pr){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Urban Street, I want '+n+' Size '+s+' KES '+pr))}
 
 function likeIt(i){let k='like'+i,n=+localStorage.getItem(k)||0;n++;localStorage.setItem(k,n);
