@@ -117,6 +117,6 @@ window.open('https://wa.me/254115659079?text='+encodeURIComponent('Hi Urban Stre
 function shareIt(i){let x=I[i],txt='Urban Street: '+x[0]+' KES '+x[2]+' https://only-style-boutique.onrender.com';
 if(navigator.share)navigator.share({title:x[0],text:txt,url:'https://only-style-boutique.onrender.com'});
 else window.open('https://wa.me/?text='+encodeURIComponent(txt))}
-setTimeout(()=>I.forEach((x,i)=>{let e=document.getElementById('like'+i);if(e)e.textContent=localStorage.getItem('like'+i)||0}),300);
+setTimeout(()=>I.forEach((x,i)=>{let e=document.getElementById('like'+i);if(e)e.textContent=localStorage.getItem('liked'+i)=='1'?1:0}),300);
 show('');
 </script></body></html>
