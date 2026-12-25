@@ -1,8 +1,8 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Only Style Nairobi</title><style>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Urban Street Nairobi</title><style>
 body{margin:0;font-family:Arial;background:#1c1c1c;color:#fff}header{padding:16px;display:flex;justify-content:space-between}b span{color:#00a651}.hero{background:#07823f;padding:28px 18px}.hero h1{margin:0;font-size:34px}.btn{background:#111;color:#fff;width:100%;padding:16px;border:0;border-radius:30px;font-weight:bold}.bar{background:#111;text-align:center;padding:14px;font-weight:bold}h2{padding:0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.card{background:#0d0d0d;border-radius:22px;padding:18px}.price{color:#20c997;font-weight:bold}select,button{width:100%;padding:13px;border-radius:12px;border:0;margin-top:10px}select{background:#777;color:#fff}button{background:#07823f;color:#fff;font-weight:bold}.cat{font-size:20px;font-weight:bold}.wa{position:fixed;right:18px;bottom:22px;width:64px;height:64px;border-radius:50%;font-size:28px}
 </style></head><body>
-<header><b>ONLY <span>STYLE</span> NAIROBI</b><span>🛒</span></header>
-<div class="hero"><h1>New Only Style Arrivals</h1><p>Clean Drip. Nairobi Price. Jeans, Shoes, T-Shirts & Shirts.</p><button class="btn" onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button></div>
+<header><b>URBAN <span>STREET</span> NAIROBI</b><span>🛒</span></header>
+<div class="hero"><h1>New Urban Street Arrivals</h1><p>Clean Drip. Nairobi Price. Jeans, Shoes, T-Shirts & Shirts.</p><button class="btn" onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button></div>
 <div class="bar">🚀 Same-Day Nairobi Delivery • Lipa M-Pesa • Countrywide G4S / Wells Fargo</div>
 <h2>Categories</h2><div class="grid">
 <div class="card cat">👖<br>Jeans</div><div class="card cat">👟<br>Shoes</div>
@@ -16,7 +16,7 @@ body{margin:0;font-family:Arial;background:#1c1c1c;color:#fff}header{padding:16p
 <button class="wa" onclick="order('Hi','','')">💬</button>
 <script>
 const WA='254115659079';
-const items=[['Only Style Slim Jeans',2499,'30,32,34,36,38'],['Only Style Sneakers',3499,'38,39,40,41,42,43,44,45'],['Only Style Premium Tee',1299,'S,M,L,XL,XXL'],['Only Style Smart Shirt',1999,'S,M,L,XL,XXL'],['Only Style Black Jeans',2599,'30,32,34,36,38'],['Only Style White Shoes',3299,'38,39,40,41,42,43,44,45']];
-function order(n,s,pr){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Only Style, I want '+n+' Size '+s+' KES '+pr))}
-p.innerHTML=items.map((x,i)=>`<div class="card"><h3>${x[0]}</h3><p class="price">KES ${x[1].toLocaleString()}</p><p>In Stock ✅</p><select id="s${i}">${x[2].split(',').map(s=>`<option>${s}</option>`).join('')}</select><button onclick="order('${x[0]}',s${i}.value,${x[1]})">Order via WhatsApp</button></div>`).join('');
+const items=[['Urban Street Slim Jeans','https://images.unsplash.com/photo-1542272604-787c3835535d?w=700',2499,'30,32,34,36,38'],['Urban Street Sneakers','https://images.unsplash.com/photo-1549298916-b41d501d3772?w=700',3499,'38,39,40,41,42,43,44,45'],['Urban Street Premium Tee','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700',1299,'S,M,L,XL,XXL'],['Urban Street Smart Shirt','https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700',1999,'S,M,L,XL,XXL'],['Urban Street Black Jeans','https://images.unsplash.com/photo-1475178626620-a4d074967452?w=700',2599,'30,32,34,36,38'],['Urban Street White Shoes','https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=700',3299,'38,39,40,41,42,43,44,45']];
+function order(n,s,pr){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Urban Street, I want '+n+' Size '+s+' KES '+pr))}
+p.innerHTML=items.map((x,i)=>`<div class="card"><img src="${x[1]}" style="width:100%;height:180px;object-fit:cover;border-radius:16px"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p><p>In Stock ✅</p><select id="s${i}">${x[3].split(',').map(s=>`<option>${s}</option>`).join('')}</select><button onclick="order('${x[0]}',s${i}.value,${x[2]})">Order via WhatsApp</button></div>`).join('');
 </script></body></html>
