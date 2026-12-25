@@ -129,10 +129,17 @@ function addCart(i,s){CART.push({n:I[i][0],s:s,p:I[i][2]});saveCart();alert('Add
 function searchIt(){let q=search.value.toLowerCase();
 let a=I.filter(x=>x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q));
 p.innerHTML=a.map(x=>{let i=I.indexOf(x);return `<div class="card" onclick="openP(${i})"><img src="${img(x)}"><h3>${x[0]}</h3><p class="price">KES ${x[2].toLocaleString()}</p></div>`}).join('')}
-function openCart(){let total=CART.reduce((a,x)=>a+x.p,0);
+function openCart(){if(window.zone)localStorage.setItem('fee',zone.value);let total=CART.reduce((a,x)=>a+x.p,0);
 cartBox.innerHTML=`<div class="card" style="margin:12px"><h3>🛒 Your Cart</h3>`+
 (CART.length?CART.map((x,i)=>`<p>${x.n} Size ${x.s} — KES ${x.p} <b onclick="CART.splice(${i},1);saveCart();openCart()">❌</b></p>`).join(''):'<p>Cart empty</p>')+
-`<p class="price">Total: KES ${total.toLocaleString()}</p>
+`<p>Delivery:</p><select id="zone" onchange="openCart()">
+<option value="0">Pick estate</option>
+<option value="150">Nairobi CBD - KES 150</option>
+<option value="200">Kilimani / South B/C - KES 200</option>
+<option value="250">Westlands - KES 250</option>
+<option value="200">Eastlands - KES 200</option>
+<option value="350">Countrywide G4S/Wells Fargo - KES 350</option></select>
+<p class="price">Total + Delivery: KES ${(total+(+localStorage.getItem('fee')||0)).toLocaleString()}</p>
 <button onclick="orderCart()">Order All via WhatsApp</button></div>`;
 cartBox.scrollIntoView()}
 function orderCart(){let total=CART.reduce((a,x)=>a+x.p,0);
